@@ -13,6 +13,9 @@ A simple and responsive e-commerce web application built using Flask and Python.
 - Flask Backend
 - SQLite Database
 
+## Preview
+Demo video 
+https://youtu.be/hd5VhkuvoNE
 ## 📸 Screenshots
 ### Home Page
 ![Home](home1.png)
