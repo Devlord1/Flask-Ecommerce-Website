@@ -1,0 +1,126 @@
+
+
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    {% block styles %}{% endblock %}
+
+
+    
+    
+ShopEase
+
+                        
+
+                            Home
+                        
+
+                    
+
+                        
+
+                            Products
+                        
+
+                    
+
+                        
+Categories 
+
+                        
+                    
+
+                        
+
+                            About
+                        
+
+                    
+
+                        
+
+                            Contact
+                        
+
+                    
+{{ search_query if search_query }}
+
+                    {% if current_user.is_authenticated %}
+                        
+
+                            
+
+                                Cart
+                                {% if current_user.cart and current_user.cart.total_items > 0 %}
+                                    {{ current_user.cart.total_items }}
+                                {% endif %}
+                            
+
+                        
+
+                            
+{{ current_user.username }} 
+
+                            
+                        
+
+                    {% else %}
+                        
+
+                            
+
+                                Login
+                            
+
+                        
+
+                            
+
+                                Register
+                            
+
+                        
+
+                    {% endif %}
+                
+
+    
+    
+    
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    
+
+                        {{ message }}
+                        
+                    
+
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    
+
+    
+    
+    
+
+        {% block content %}{% endblock %}
+    
+
+    
+    
+    
+

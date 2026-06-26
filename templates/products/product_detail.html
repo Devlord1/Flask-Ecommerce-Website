@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/product_list.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="product-page-container">
+  <div class="product-header">
+    <h2>{{ product.name }}</h2>
+    <span class="product-badge">In Stock</span>
+  </div>
+
+  <div class="product-content">
+    <div class="product-image-section">
+      <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-main-image">
+    </div>
+
+    <div class="product-info-section">
+      <h4 class="product-price">{{ product.price }}</h4>
+      <p class="product-description">{{ product.description }}</p>
+
+      <div class="product-offers">
+        <p><strong>Special Offer:</strong> 10% Instant Discount on Credit Cards!</p>
+      </div>
+
+      <div class="product-actions">
+        <form action="{{ url_for('cart.add_to_cart', product_id=product.id) }}" method="POST" class="action-form">
+          <button type="submit" class="btn-fancy add-to-cart-btn">Add to Cart</button>
+        </form>
+
+        <form action="{{ url_for('cart.buy_now', product_id=product.id) }}" method="POST" class="action-form">
+          <button type="submit" class="btn-fancy buy-now-btn">Buy Now</button>
+        </form>
+      </div>
+
+      <div class="product-highlights">
+        <h5>Highlights:</h5>
+        <ul>
+          <li>Free Shipping</li>
+          <li>Easy 7 Days Return</li>
+          <li>100% Genuine Products</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
